@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { GalleryGrid } from "@/components/GalleryGrid";
 import { PageHeader } from "@/components/PageHeader";
 import { getDictionary } from "@/lib/i18n";
+import { getPaintings } from "@/lib/paintings";
 
 const t = getDictionary();
 
@@ -9,12 +11,17 @@ export const metadata: Metadata = {
   description: t.gallery.intro,
 };
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const paintings = await getPaintings();
+
   return (
     <>
       <PageHeader title={t.gallery.title} intro={t.gallery.intro} />
-      {/* La grille des tableaux arrive à l'étape 4. */}
-      <p className="text-center text-encre/50">{t.common.comingSoon}</p>
+      {paintings.length > 0 ? (
+        <GalleryGrid paintings={paintings} />
+      ) : (
+        <p className="text-center text-encre/50">{t.gallery.empty}</p>
+      )}
     </>
   );
 }

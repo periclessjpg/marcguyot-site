@@ -27,7 +27,7 @@ const t = getDictionary();
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}, ${t.site.tagline.toLowerCase()}`,
+    default: `${site.name} | ${t.site.tagline}`,
     template: `%s | ${site.name}`,
   },
   description: t.site.description,

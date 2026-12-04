@@ -1,0 +1,125 @@
+import "server-only";
+import { readdir } from "node:fs/promises";
+import path from "node:path";
+import sharp from "sharp";
+import { cacheLife } from "next/cache";
+
+/**
+ * Lecture automatique des tableaux.
+ *
+ * Il suffit de déposer une image dans `public/tableaux/`, nommée ainsi :
+ *     AAAA - Titre du tableau.jpg      (ex. « 2025 - Chevaux en Camargue.jpg »)
+ *
+ * Le site en déduit l'année et le titre, puis trie du plus récent au plus ancien
+ * (et par ordre alphabétique pour une même année).
+ * Formats acceptés : .jpg, .jpeg, .png, .webp, .avif
+ * Les fichiers qui ne respectent pas ce format sont ignorés (avec un avertissement).
+ */
+
+export type Painting = {
+  /** Identifiant utilisé dans l'adresse : /galerie/2025-chevaux-en-camargue */
+  slug: string;
+  title: string;
+  year: number;
+  /** Chemin public de l'image, ex. /tableaux/2025%20-%20Chevaux.jpg */
+  src: string;
+  width: number;
+  height: number;
+  /** Minuscule version floue affichée pendant le chargement */
+  blurDataURL: string;
+};
+
+const FOLDER = path.join(process.cwd(), "public", "tableaux");
+const IMAGE_EXTENSION = /\.(jpe?g|png|webp|avif)$/i;
+const FILE_PATTERN = /^(\d{4})\s*[-–—]\s*(.+?)\.(jpe?g|png|webp|avif)$/i;
+
+/** Transforme un titre en morceau d'adresse web : « Fête à Nîmes » → « fete-a-nimes » */
+function slugify(text: string) {
+  return text
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "") // retire les accents
+    .toLowerCase()
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+async function readPainting(file: string) {
+  // Les fichiers envoyés depuis un Mac peuvent coder les accents différemment.
+  const match = file.normalize("NFC").match(FILE_PATTERN);
+  if (!match) {
+    console.warn(`[tableaux] Fichier ignoré (nom non reconnu) : « ${file} ». Format attendu : « AAAA - Titre.jpg »`);
+    return null;
+  }
+
+  const year = Number(match[1]);
+  const title = match[2].trim();
+  const image = sharp(path.join(FOLDER, file));
+  const meta = await image.metadata();
+  // Tient compte de l'orientation des photos prises au téléphone.
+  const { width, height } = meta.autoOrient;
+  const blur = await image.autoOrient().resize(16, 16, { fit: "inside" }).webp({ quality: 40 }).toBuffer();
+
+  return {
+    title,
+    year,
+    baseSlug: `${year}-${slugify(title)}`,
+    src: `/tableaux/${encodeURIComponent(file)}`,
+    width,
+    height,
+    blurDataURL: `data:image/webp;base64,${blur.toString("base64")}`,
+  };
+}
+
+/** Liste de tous les tableaux, du plus récent au plus ancien. */
+export async function getPaintings(): Promise<Painting[]> {
+  "use cache";
+  // Le contenu ne change qu'à chaque nouvelle publication du site.
+  cacheLife("max");
+
+  let files: string[] = [];
+  try {
+    files = await readdir(FOLDER);
+  } catch {
+    return []; // dossier absent : galerie vide
+  }
+
+  // Seules les images sont lues (le README.md du dossier est ignoré).
+  const images = files.filter((f) => !f.startsWith(".") && IMAGE_EXTENSION.test(f));
+  const read = await Promise.all(images.map(readPainting));
+  const paintings = read
+    .filter((p) => p !== null)
+    .sort((a, b) => b.year - a.year || a.title.localeCompare(b.title, "fr"));
+
+  // Si deux tableaux ont le même titre et la même année, on ajoute -2, -3…
+  const used = new Map<string, number>();
+  return paintings.map(({ baseSlug, ...p }) => {
+    const n = (used.get(baseSlug) ?? 0) + 1;
+    used.set(baseSlug, n);
+    return { ...p, slug: n === 1 ? baseSlug : `${baseSlug}-${n}` };
+  });
+}
+
+/** Un tableau, avec le précédent et le suivant (pour la navigation). */
+export async function getPainting(slug: string) {
+  const paintings = await getPaintings();
+  const index = paintings.findIndex((p) => p.slug === slug);
+  if (index === -1) return null;
+  return {
+    painting: paintings[index],
+    previous: paintings[index - 1] ?? null,
+    next: paintings[index + 1] ?? null,
+    position: index + 1,
+    total: paintings.length,
+  };
+}
+
+/** Regroupe les tableaux par année : [[2026, [...]], [2025, [...]], …] */
+export function groupByYear(paintings: Painting[]) {
+  const groups = new Map<number, Painting[]>();
+  for (const p of paintings) {
+    groups.set(p.year, [...(groups.get(p.year) ?? []), p]);
+  }
+  return [...groups.entries()];
+}

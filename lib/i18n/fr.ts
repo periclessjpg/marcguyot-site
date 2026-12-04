@@ -29,6 +29,12 @@ export const fr = {
   gallery: {
     title: "Galerie",
     intro: "Les tableaux de Marc Guyot, du plus récent au plus ancien.",
+    empty: "Les tableaux arrivent bientôt.",
+    back: "Galerie",
+    previous: "Tableau précédent",
+    next: "Tableau suivant",
+    paintingDescription: (title: string, year: number) =>
+      `« ${title} », tableau de Marc Guyot peint en ${year}. Peinture de Camargue, entre impressionnisme et abstraction.`,
   },
   artist: {
     title: "L'artiste",

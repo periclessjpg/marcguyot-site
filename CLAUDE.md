@@ -39,8 +39,8 @@
 
 1. ✅ Réparer la liaison GitHub. Le projet avait été créé par erreur dans `pericless-portfolio\marcguyot-site` ; il a été recopié ici et poussé.
 2. ✅ Créer ce fichier `CLAUDE.md`.
-3. Créer la structure des pages et la navigation.
-4. Mettre en place le dossier `public/tableaux/` et la galerie.
+3. ✅ Créer la structure des pages et la navigation (textes dans `lib/i18n/fr.ts`, réglages dans `lib/site.ts`).
+4. ✅ Mettre en place le dossier `public/tableaux/` et la galerie (`lib/paintings.ts`, une page par tableau dans `app/galerie/[slug]`).
 5. Récupérer les tableaux du site actuel (avec l'accord de l'utilisateur), en meilleure qualité possible, renommés au format `AAAA - Titre.jpg`.
 6. Rédiger les pages L'artiste, Contact et Mentions légales. Pour le formulaire de contact, proposer une solution simple et gratuite.
 7. Guider la liaison du dépôt à Vercel (nouveau projet, séparé du portfolio).
