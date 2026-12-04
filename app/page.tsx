@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
@@ -6,6 +7,20 @@ import { pickHeroPaintings } from "@/lib/hero";
 import { getDictionary } from "@/lib/i18n";
 import { getPaintings } from "@/lib/paintings";
 import { site } from "@/lib/site";
+
+/** Image de partage de l'accueil (Facebook, WhatsApp…) : le premier tableau du diaporama. */
+export async function generateMetadata(): Promise<Metadata> {
+  const [first] = pickHeroPaintings(await getPaintings());
+  if (!first) return {};
+  return {
+    openGraph: {
+      type: "website",
+      locale: "fr_FR",
+      siteName: site.name,
+      images: [{ url: `/_next/image?url=${encodeURIComponent(first.src)}&w=1200&q=75`, alt: `${first.title}, ${first.year}` }],
+    },
+  };
+}
 
 export default async function HomePage() {
   const t = getDictionary();

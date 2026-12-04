@@ -1,0 +1,630 @@
+[
+  {
+    "source": "/en/project/abrivado-1-2021-gb",
+    "destination": "/galerie/2021-abrivado-1"
+  },
+  {
+    "source": "/en/project/abrivado-3-2021-gb",
+    "destination": "/galerie/2021-abrivado-3"
+  },
+  {
+    "source": "/en/project/abrivado-4-2021-2",
+    "destination": "/galerie/2021-abrivado-4"
+  },
+  {
+    "source": "/en/project/abrivado-5-2022-gb",
+    "destination": "/galerie/2022-abrivado-5"
+  },
+  {
+    "source": "/en/project/abrivado-6-2022-2",
+    "destination": "/galerie/2022-abrivado-6"
+  },
+  {
+    "source": "/en/project/abrivado-8-2023-gb",
+    "destination": "/galerie/2023-abrivado-8"
+  },
+  {
+    "source": "/en/project/abrivado-9-2023-gb",
+    "destination": "/galerie/2023-abrivado-9"
+  },
+  {
+    "source": "/en/project/abrivado-beach-2024",
+    "destination": "/galerie/2024-abrivado-plage"
+  },
+  {
+    "source": "/en/project/arles-1-2025",
+    "destination": "/galerie/2025-arles-1"
+  },
+  {
+    "source": "/en/project/arles-2023-gb",
+    "destination": "/galerie/2023-arles"
+  },
+  {
+    "source": "/en/project/arlesienne-dazur",
+    "destination": "/galerie/2026-arlesienne-d-azur"
+  },
+  {
+    "source": "/en/project/arlesiennes-2022-gb",
+    "destination": "/galerie/2022-arlesienne"
+  },
+  {
+    "source": "/en/project/arlesiennes-in-les-baux-de-provence-2025",
+    "destination": "/galerie/2025-arlesiennes-aux-baux-de-provence"
+  },
+  {
+    "source": "/en/project/arlesiennes-on-a-walk-2025arlesiennes-en-promenade-2025-marc-guyot-art-galleries-collectors",
+    "destination": "/galerie/2025-arlesiennes-en-promenade"
+  },
+  {
+    "source": "/en/project/bulls-2022",
+    "destination": "/galerie/2022-taureaux"
+  },
+  {
+    "source": "/en/project/bulls-2023",
+    "destination": "/galerie/2023-les-taureaux"
+  },
+  {
+    "source": "/en/project/bulls-in-front-of-the-tour-carbonniere-2025",
+    "destination": "/galerie/2025-taureaux-a-la-tour-carbonniere"
+  },
+  {
+    "source": "/en/project/bulls-in-saintes-maries-de-la-mer-2025",
+    "destination": "/galerie/2025-taureaux-aux-saintes-maries-de-la-mer"
+  },
+  {
+    "source": "/en/project/camargue-ride-2023",
+    "destination": "/galerie/2023-chevauchee-camarguaise"
+  },
+  {
+    "source": "/en/project/carbonniere-tower-2021",
+    "destination": "/galerie/2021-tour-carbonniere"
+  },
+  {
+    "source": "/en/project/carbonniere-tower-2023",
+    "destination": "/galerie/2023-tour-carbonniere"
+  },
+  {
+    "source": "/en/project/cavaliers-camarguais-en-abrivado-2025-abrivado-camargue-painting",
+    "destination": "/galerie/2025-cavaliers-camarguais-en-abrivado"
+  },
+  {
+    "source": "/en/project/cocardiers-2023-2",
+    "destination": "/galerie/2023-cocardiers"
+  },
+  {
+    "source": "/en/project/contemporary-impressionist-painting-luminous-work-for-collectors-and-galleries",
+    "destination": "/galerie/2025-arles-2"
+  },
+  {
+    "source": "/en/project/crossing-in-the-morning-2025",
+    "destination": "/galerie/2025-traversee-au-matin"
+  },
+  {
+    "source": "/en/project/dam-2022-gb",
+    "destination": "/galerie/2022-barrage"
+  },
+  {
+    "source": "/en/project/dancing-on-the-pond-2025",
+    "destination": "/galerie/2025-danse-sur-l-etang"
+  },
+  {
+    "source": "/en/project/departure-2022",
+    "destination": "/galerie/2022-depart-2"
+  },
+  {
+    "source": "/en/project/elan-de-lumiere-2025-2",
+    "destination": "/galerie/2025-elan-de-lumiere"
+  },
+  {
+    "source": "/en/project/gallop-2021",
+    "destination": "/galerie/2021-galop"
+  },
+  {
+    "source": "/en/project/gardian-2021-gb",
+    "destination": "/galerie/2021-gardian"
+  },
+  {
+    "source": "/en/project/gardian-de-camargue-painting-by-marc-guyot",
+    "destination": "/galerie/2025-gardian-et-taureaux"
+  },
+  {
+    "source": "/en/project/gardians-camargue-peinture-originale",
+    "destination": "/galerie/2025-depart-des-pres"
+  },
+  {
+    "source": "/en/project/gaso-2-2022-gb",
+    "destination": "/galerie/2022-gaso-2"
+  },
+  {
+    "source": "/en/project/gaso-2022-gb",
+    "destination": "/galerie/2022-gaso"
+  },
+  {
+    "source": "/en/project/gaso-3-2022-gb",
+    "destination": "/galerie/2022-gaso-3"
+  },
+  {
+    "source": "/en/project/guardian-at-the-sorting-of-the-bulls-2025",
+    "destination": "/galerie/2025-gardian-au-tri-des-taureaux"
+  },
+  {
+    "source": "/en/project/horses-of-light-2026",
+    "destination": "/galerie/2026-chevaux-de-lumiere"
+  },
+  {
+    "source": "/en/project/lecume-des-camargues-2026",
+    "destination": "/galerie/2026-l-ecume-des-camargues"
+  },
+  {
+    "source": "/en/project/les-intemporels-2026-2",
+    "destination": "/galerie/2026-les-intemporels"
+  },
+  {
+    "source": "/en/project/light-on-the-pond-2025",
+    "destination": "/galerie/2025-lumiere-sur-l-etang-1"
+  },
+  {
+    "source": "/en/project/manadier-2023-gb",
+    "destination": "/galerie/2023-manadier"
+  },
+  {
+    "source": "/en/project/oil-painting-mediterranean-harbor-abstract-expressionist",
+    "destination": "/galerie/2025-reflets-d-ocre-et-d-azur"
+  },
+  {
+    "source": "/en/project/provencal-women-traditional-costumes-painting",
+    "destination": "/galerie/2026-les-arlesiennes"
+  },
+  {
+    "source": "/en/project/roussataio-2021",
+    "destination": "/galerie/2021-la-roussataio"
+  },
+  {
+    "source": "/en/project/roussataio-2023-gb",
+    "destination": "/galerie/2023-la-roussataio"
+  },
+  {
+    "source": "/en/project/shards-of-light-and-water-2025",
+    "destination": "/galerie/2025-eclats-de-lumiere-et-d-eau"
+  },
+  {
+    "source": "/en/project/silence-by-the-pond-2025",
+    "destination": "/galerie/2025-silence-en-bord-d-etang"
+  },
+  {
+    "source": "/en/project/sorting-2-2022",
+    "destination": "/galerie/2022-tri-2"
+  },
+  {
+    "source": "/en/project/sorting-3-2022",
+    "destination": "/galerie/2022-tri-3"
+  },
+  {
+    "source": "/en/project/sorting-4-2022",
+    "destination": "/galerie/2022-tri-4"
+  },
+  {
+    "source": "/en/project/spirit-of-the-camargue-2026",
+    "destination": "/galerie/2026-scene-de-camargue"
+  },
+  {
+    "source": "/en/project/the-2-gardians",
+    "destination": "/galerie/2022-les-2-gardians"
+  },
+  {
+    "source": "/en/project/the-bulls-and-the-guardian-2025",
+    "destination": "/galerie/2025-les-taureaux-et-le-gardian"
+  },
+  {
+    "source": "/en/project/the-camargue-bulls-2025",
+    "destination": "/galerie/2025-les-taureaux-de-camargue"
+  },
+  {
+    "source": "/en/project/the-camargues-2024",
+    "destination": "/galerie/2024-les-camargues"
+  },
+  {
+    "source": "/en/project/the-demoiselles-meadows-2024",
+    "destination": "/galerie/2024-les-pres-des-demoiselles"
+  },
+  {
+    "source": "/en/project/the-dreams-of-the-camargue-shore-2025",
+    "destination": "/galerie/2025-les-songes-du-rivage-camarguais"
+  },
+  {
+    "source": "/en/project/the-gardians-of-the-camargue-2026",
+    "destination": "/galerie/2026-les-gardians-en-camargue"
+  },
+  {
+    "source": "/en/project/the-guardians-at-saintes-maries-de-la-mer-2025",
+    "destination": "/galerie/2025-les-gardians-aux-saintes-maries-de-la-mer"
+  },
+  {
+    "source": "/en/project/the-longue-2023",
+    "destination": "/galerie/2023-la-longue"
+  },
+  {
+    "source": "/en/project/the-saintes",
+    "destination": "/galerie/2022-les-saintes"
+  },
+  {
+    "source": "/en/project/the-white-manes-of-camargue-2025",
+    "destination": "/galerie/2025-les-crinieres-blanches-de-camargue"
+  },
+  {
+    "source": "/en/project/toile-taureaux-paysage-urbain-2",
+    "destination": "/galerie/2025-taureaux-camarguais"
+  },
+  {
+    "source": "/en/project/vaccares-1-2021-2",
+    "destination": "/galerie/2021-vaccares-1"
+  },
+  {
+    "source": "/en/project/vaccares-2-2021-gb",
+    "destination": "/galerie/2021-vaccares-2"
+  },
+  {
+    "source": "/en/project/vaccares-3-2021-gb",
+    "destination": "/galerie/2021-vaccares-3"
+  },
+  {
+    "source": "/en/project/vaccares-3-2024-gb",
+    "destination": "/galerie/2024-vaccares-3"
+  },
+  {
+    "source": "/en/project/vaccares-5-2024-gb",
+    "destination": "/galerie/2024-vaccares-5"
+  },
+  {
+    "source": "/en/project/vaccares-6-2022-gb",
+    "destination": "/galerie/2022-vaccares-6"
+  },
+  {
+    "source": "/en/project/vaccares-pond-2023",
+    "destination": "/galerie/2023-vaccares"
+  },
+  {
+    "source": "/project/abrivado-1-2021",
+    "destination": "/galerie/2021-abrivado-1"
+  },
+  {
+    "source": "/project/abrivado-3-2021",
+    "destination": "/galerie/2021-abrivado-3"
+  },
+  {
+    "source": "/project/abrivado-4-2021",
+    "destination": "/galerie/2021-abrivado-4"
+  },
+  {
+    "source": "/project/abrivado-5-2022",
+    "destination": "/galerie/2022-abrivado-5"
+  },
+  {
+    "source": "/project/abrivado-6-2022",
+    "destination": "/galerie/2022-abrivado-6"
+  },
+  {
+    "source": "/project/abrivado-8-2023",
+    "destination": "/galerie/2023-abrivado-8"
+  },
+  {
+    "source": "/project/abrivado-9-2023",
+    "destination": "/galerie/2023-abrivado-9"
+  },
+  {
+    "source": "/project/abrivado-plage-2024",
+    "destination": "/galerie/2024-abrivado-plage"
+  },
+  {
+    "source": "/project/acheter-tableau-arlesiennes-2024-peinture-originale-marc-guyot",
+    "destination": "/galerie/2024-arlesiennes"
+  },
+  {
+    "source": "/project/arles-2023",
+    "destination": "/galerie/2023-arles"
+  },
+  {
+    "source": "/project/arlesienne-2022",
+    "destination": "/galerie/2022-arlesienne"
+  },
+  {
+    "source": "/project/arlesienne-dazur-2026",
+    "destination": "/galerie/2026-arlesienne-d-azur"
+  },
+  {
+    "source": "/project/arlesiennes-aux-baux-de-provence-2025",
+    "destination": "/galerie/2025-arlesiennes-aux-baux-de-provence"
+  },
+  {
+    "source": "/project/arlesiennes-en-promenade-2025-marc-guyot-galeries-collectionneurs",
+    "destination": "/galerie/2025-arlesiennes-en-promenade"
+  },
+  {
+    "source": "/project/bandido-2024",
+    "destination": "/galerie/2024-bandido"
+  },
+  {
+    "source": "/project/barque-en-camargue-2026",
+    "destination": "/galerie/2026-barque-en-camargue"
+  },
+  {
+    "source": "/project/barrage-2022",
+    "destination": "/galerie/2022-barrage"
+  },
+  {
+    "source": "/project/cavaliers-camarguais-en-abrivado-2025-abrivado-camargue-peinture",
+    "destination": "/galerie/2025-cavaliers-camarguais-en-abrivado"
+  },
+  {
+    "source": "/project/chevauchee-camarguaise-2023",
+    "destination": "/galerie/2023-chevauchee-camarguaise"
+  },
+  {
+    "source": "/project/chevaux-de-lumiere-2026",
+    "destination": "/galerie/2026-chevaux-de-lumiere"
+  },
+  {
+    "source": "/project/cocardiers-2023",
+    "destination": "/galerie/2023-cocardiers"
+  },
+  {
+    "source": "/project/danse-sur-letang-2025-art-equestre-contemporain-marc-guyot",
+    "destination": "/galerie/2025-danse-sur-l-etang"
+  },
+  {
+    "source": "/project/depart-2-2022",
+    "destination": "/galerie/2022-depart-2"
+  },
+  {
+    "source": "/project/elan-de-lumiere-2025",
+    "destination": "/galerie/2025-elan-de-lumiere"
+  },
+  {
+    "source": "/project/galop-2021",
+    "destination": "/galerie/2021-galop"
+  },
+  {
+    "source": "/project/gardian-2021",
+    "destination": "/galerie/2021-gardian"
+  },
+  {
+    "source": "/project/gardian-au-tri-des-taureaux-2025-peinture-contemporaine-de-marc-guyot-art-equestre-camarguais",
+    "destination": "/galerie/2025-gardian-au-tri-des-taureaux"
+  },
+  {
+    "source": "/project/gardians-aux-saintes-maries-de-la-mer-2026",
+    "destination": "/galerie/2026-gardians-aux-saintes-maries-de-la-mer"
+  },
+  {
+    "source": "/project/gaso-2-2022",
+    "destination": "/galerie/2022-gaso-2"
+  },
+  {
+    "source": "/project/gaso-2022",
+    "destination": "/galerie/2022-gaso"
+  },
+  {
+    "source": "/project/gaso-3-2022",
+    "destination": "/galerie/2022-gaso-3"
+  },
+  {
+    "source": "/project/la-cour-du-mas-2026",
+    "destination": "/galerie/2026-la-cour-du-mas"
+  },
+  {
+    "source": "/project/la-longue-2023",
+    "destination": "/galerie/2023-la-longue"
+  },
+  {
+    "source": "/project/la-roussataio-2021",
+    "destination": "/galerie/2021-la-roussataio"
+  },
+  {
+    "source": "/project/la-roussataio-2023",
+    "destination": "/galerie/2023-la-roussataio"
+  },
+  {
+    "source": "/project/les-2-gardians-2022",
+    "destination": "/galerie/2022-les-2-gardians"
+  },
+  {
+    "source": "/project/les-alyscamps-2024",
+    "destination": "/galerie/2024-les-alyscamps"
+  },
+  {
+    "source": "/project/les-arlesiennes-2026",
+    "destination": "/galerie/2026-les-arlesiennes"
+  },
+  {
+    "source": "/project/les-camargues-2024",
+    "destination": "/galerie/2024-les-camargues"
+  },
+  {
+    "source": "/project/les-crinieres-blanches-de-camargue-2025",
+    "destination": "/galerie/2025-les-crinieres-blanches-de-camargue"
+  },
+  {
+    "source": "/project/les-flamants-roses-en-camargue-2026",
+    "destination": "/galerie/2026-les-flamants-roses-en-camargue"
+  },
+  {
+    "source": "/project/les-gardians-en-camargue-2026",
+    "destination": "/galerie/2026-les-gardians-en-camargue"
+  },
+  {
+    "source": "/project/les-intemporels-2026",
+    "destination": "/galerie/2026-les-intemporels"
+  },
+  {
+    "source": "/project/les-pres-des-demoiselles-2024",
+    "destination": "/galerie/2024-les-pres-des-demoiselles"
+  },
+  {
+    "source": "/project/les-saintes-2022",
+    "destination": "/galerie/2022-les-saintes"
+  },
+  {
+    "source": "/project/les-saintes-maries-de-la-mer-marc-guyot-peintre-camarguais",
+    "destination": "/galerie/2025-les-gardians-aux-saintes-maries-de-la-mer"
+  },
+  {
+    "source": "/project/les-songes-du-rivage-camarguais-2025",
+    "destination": "/galerie/2025-les-songes-du-rivage-camarguais"
+  },
+  {
+    "source": "/project/les-taureaux-2023",
+    "destination": "/galerie/2023-les-taureaux"
+  },
+  {
+    "source": "/project/les-taureaux-et-le-gardian-2025",
+    "destination": "/galerie/2025-les-taureaux-et-le-gardian"
+  },
+  {
+    "source": "/project/lumiere-sur-etang-lumiere-sur-l-etang-peinture-marine-marc-guyot",
+    "destination": "/galerie/2025-lumiere-sur-l-etang-1"
+  },
+  {
+    "source": "/project/manadier-2023",
+    "destination": "/galerie/2023-manadier"
+  },
+  {
+    "source": "/project/montmajour-1-2024",
+    "destination": "/galerie/2024-montmajour-1"
+  },
+  {
+    "source": "/project/montmajour-3-2024",
+    "destination": "/galerie/2024-montmajour-3"
+  },
+  {
+    "source": "/project/nimes-1-2026",
+    "destination": "/galerie/2026-nimes-1"
+  },
+  {
+    "source": "/project/nimes-2-2026",
+    "destination": "/galerie/2026-nimes-2"
+  },
+  {
+    "source": "/project/nimes-la-tour-magne-2026",
+    "destination": "/galerie/2026-nimes-la-tour-magne"
+  },
+  {
+    "source": "/project/nimes-les-quais-de-la-fontaine-2026",
+    "destination": "/galerie/2026-nimes-les-quais-de-la-fontaine"
+  },
+  {
+    "source": "/project/peinture-gardians-chevaux-peinture-alla-prima",
+    "destination": "/galerie/2025-depart-des-pres"
+  },
+  {
+    "source": "/project/peinture-impressionniste-contemporaine-collectionneurs-galeries",
+    "destination": "/galerie/2025-arles-2"
+  },
+  {
+    "source": "/project/pelerinage-aux-saintes-maries-de-la-mer-2026",
+    "destination": "/galerie/2026-pelerinage-aux-saintes-maries-de-la-mer"
+  },
+  {
+    "source": "/project/reflets-docre-et-dazur-2025",
+    "destination": "/galerie/2025-reflets-d-ocre-et-d-azur"
+  },
+  {
+    "source": "/project/roussillon-2026",
+    "destination": "/galerie/2026-roussillon"
+  },
+  {
+    "source": "/project/scene-de-camargue-2026",
+    "destination": "/galerie/2026-scene-de-camargue"
+  },
+  {
+    "source": "/project/silence-en-bord-de-letang-2025",
+    "destination": "/galerie/2025-silence-en-bord-d-etang"
+  },
+  {
+    "source": "/project/tableau-chevaux-camargue-peinture-contemporaine",
+    "destination": "/galerie/2026-l-ecume-des-camargues"
+  },
+  {
+    "source": "/project/tableau-equestre-marc-guyot",
+    "destination": "/galerie/2025-arles-1"
+  },
+  {
+    "source": "/project/tableau-marc-guyot-gardian-a-cheval-parmi-les-taureaux-en-camargue",
+    "destination": "/galerie/2025-gardian-et-taureaux"
+  },
+  {
+    "source": "/project/taureaux-2022",
+    "destination": "/galerie/2022-taureaux"
+  },
+  {
+    "source": "/project/taureaux-a-la-tour-carbonniere-2025-taureaux-devant-la-tour-carbonniere-marc-guyot",
+    "destination": "/galerie/2025-taureaux-a-la-tour-carbonniere"
+  },
+  {
+    "source": "/project/taureaux-aux-saintes-maries-de-la-mer-2025-taureaux-camargue-saintes-maries-de-la-mer",
+    "destination": "/galerie/2025-taureaux-aux-saintes-maries-de-la-mer"
+  },
+  {
+    "source": "/project/toile-taureaux-camarguais-originale",
+    "destination": "/galerie/2025-les-taureaux-de-camargue"
+  },
+  {
+    "source": "/project/toile-taureaux-paysage-urbain",
+    "destination": "/galerie/2025-taureaux-camarguais"
+  },
+  {
+    "source": "/project/toile-taureaux-paysage-urbain-3",
+    "destination": "/galerie/2025-eclats-de-lumiere-et-d-eau"
+  },
+  {
+    "source": "/project/tour-carbonniere-2021",
+    "destination": "/galerie/2021-tour-carbonniere"
+  },
+  {
+    "source": "/project/tour-carbonniere-2023",
+    "destination": "/galerie/2023-tour-carbonniere"
+  },
+  {
+    "source": "/project/traversee-au-matin-2025-gardian-cavalier-taureaux-camargue",
+    "destination": "/galerie/2025-traversee-au-matin"
+  },
+  {
+    "source": "/project/tri-2-2022",
+    "destination": "/galerie/2022-tri-2"
+  },
+  {
+    "source": "/project/tri-3-2022",
+    "destination": "/galerie/2022-tri-3"
+  },
+  {
+    "source": "/project/tri-4-2022",
+    "destination": "/galerie/2022-tri-4"
+  },
+  {
+    "source": "/project/vaccares-1-2021",
+    "destination": "/galerie/2021-vaccares-1"
+  },
+  {
+    "source": "/project/vaccares-2-2021",
+    "destination": "/galerie/2021-vaccares-2"
+  },
+  {
+    "source": "/project/vaccares-2023",
+    "destination": "/galerie/2023-vaccares"
+  },
+  {
+    "source": "/project/vaccares-3-2021",
+    "destination": "/galerie/2021-vaccares-3"
+  },
+  {
+    "source": "/project/vaccares-3-2024",
+    "destination": "/galerie/2024-vaccares-3"
+  },
+  {
+    "source": "/project/vaccares-5-2024",
+    "destination": "/galerie/2024-vaccares-5"
+  },
+  {
+    "source": "/project/vaccares-6-2022",
+    "destination": "/galerie/2022-vaccares-6"
+  }
+]
