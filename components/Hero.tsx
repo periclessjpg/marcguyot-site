@@ -116,17 +116,29 @@ export function Hero({ slides, name, tagline, intro, cta, secondaryCta, scrollLa
         <WordReveal as="p" delay={0.4} className="text-xs uppercase tracking-[0.35em] text-creme/80">
           {tagline}
         </WordReveal>
-        <WordReveal
-          as="h1"
-          delay={0.8}
-          stagger={0.25}
-          className="mt-4 font-serif text-6xl font-light leading-none text-creme sm:text-7xl md:text-9xl"
-        >
-          {name}
-        </WordReveal>
+        {/* Signature du peintre à la place du nom : elle se dévoile de gauche à droite,
+            comme tracée à la main. Le nom reste lisible par Google et les lecteurs d'écran. */}
+        <h1 className="mt-3">
+          <span className="sr-only">{name}</span>
+          <motion.span
+            className="block w-fit"
+            initial={reduce ? false : { clipPath: "inset(0 100% 0 0)", opacity: 0.6 }}
+            animate={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
+            transition={{ delay: 0.8, duration: 2.2, ease: [0.65, 0, 0.35, 1] }}
+          >
+            <Image
+              src="/signature.webp"
+              alt=""
+              width={600}
+              height={327}
+              preload
+              className="-ml-2 h-auto w-64 drop-shadow-[0_2px_12px_rgb(42_36_32/0.5)] sm:w-80 md:-ml-4 md:w-[30rem]"
+            />
+          </motion.span>
+        </h1>
         <WordReveal
           as="p"
-          delay={1.4}
+          delay={2.2}
           stagger={0.04}
           className="mt-6 max-w-xl text-lg leading-relaxed text-creme/85 md:text-xl"
         >
@@ -136,7 +148,7 @@ export function Hero({ slides, name, tagline, intro, cta, secondaryCta, scrollLa
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.4, duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: 3, duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
         >
           <Link
@@ -157,7 +169,7 @@ export function Hero({ slides, name, tagline, intro, cta, secondaryCta, scrollLa
         <motion.div
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 3, duration: 1.2 }}
+          transition={{ delay: 3.5, duration: 1.2 }}
           className="mt-12 flex items-end justify-between gap-6 md:mt-16"
         >
           <a
