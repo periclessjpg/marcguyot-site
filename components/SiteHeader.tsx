@@ -44,16 +44,21 @@ function useScrolled(isHome: boolean) {
  * - Autres pages : fond crème, toujours visible en haut.
  */
 export function SiteHeader({ name, tagline, items, labels }: Props) {
-  const isHome = usePathname() === "/";
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  // Page d'un tableau : fond sombre de « salle de musée », la barre se fond dedans
+  const isPainting = pathname.startsWith("/galerie/");
   const scrolled = useScrolled(isHome);
-  const overImage = isHome && !scrolled;
+  const overImage = (isHome && !scrolled) || isPainting;
 
   return (
     <header
       className={`${isHome ? "fixed" : "sticky"} inset-x-0 top-0 z-30 transition-[background-color,border-color,backdrop-filter] duration-700 ${
-        overImage
-          ? "border-b border-transparent bg-transparent [text-shadow:0_1px_14px_rgb(42_36_32/0.45)]"
-          : "border-b border-encre/5 bg-creme/85 backdrop-blur-md"
+        isPainting
+          ? "border-b border-creme/5 bg-[#15110e]/40 backdrop-blur-md"
+          : overImage
+            ? "border-b border-transparent bg-transparent [text-shadow:0_1px_14px_rgb(42_36_32/0.45)]"
+            : "border-b border-encre/5 bg-creme/85 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:h-24 md:px-10">

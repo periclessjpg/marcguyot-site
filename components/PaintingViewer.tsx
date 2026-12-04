@@ -94,13 +94,13 @@ export function PaintingViewer({ painting, previousHref, nextHref, backHref, pos
 
   return (
     <>
-    <PaintingAmbience color={painting.color} />
+    <PaintingAmbience src={painting.src} color={painting.color} accent={painting.accent} />
     {/* Toute la page tient dans l'écran, sous la barre du haut (h-20 / md:h-24) : le tableau
         prend la place restante et s'adapte, les informations restent toujours visibles. */}
     <div className="mx-auto flex h-[calc(100dvh-5rem)] max-w-7xl flex-col px-4 pb-4 pt-3 md:h-[calc(100dvh-6rem)] md:px-10 md:pb-8 md:pt-5">
       {/* Barre du haut : retour + position */}
-      <div className="flex shrink-0 items-center justify-between text-xs uppercase tracking-[0.2em] text-encre/60">
-        <Link href={backHref} className="py-2 transition-colors hover:text-ocre">
+      <div className="flex shrink-0 items-center justify-between text-xs uppercase tracking-[0.2em] text-creme/60">
+        <Link href={backHref} className="py-2 transition-colors hover:text-ocre-clair">
           ← {labels.back}
         </Link>
         <span aria-label={`${position} sur ${total}`}>
@@ -146,7 +146,7 @@ export function PaintingViewer({ painting, previousHref, nextHref, backHref, pos
               onPointerMove={moveLens}
               onPointerLeave={() => setLens(null)}
               // Centré dans l'espace disponible, sans jamais le dépasser, proportions conservées
-              className="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full cursor-zoom-in select-none object-contain shadow-[0_2px_4px_rgba(42,36,32,0.08),0_24px_48px_-24px_rgba(42,36,32,0.35)] pointer-fine:cursor-none"
+              className="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full cursor-zoom-in select-none object-contain shadow-[0_30px_80px_-20px_rgb(0_0_0/0.7)] pointer-fine:cursor-none"
             />
 
             {/* Loupe sur la matière */}
@@ -178,24 +178,24 @@ export function PaintingViewer({ painting, previousHref, nextHref, backHref, pos
           {/* Téléphone : flèches de part et d'autre des informations, à portée de pouce */}
           <NavArrow href={previousHref} label={labels.previous} direction="previous" mobile />
           <figcaption className="min-w-0 flex-1 text-center lg:text-left">
-            <h1 className="font-serif text-2xl font-light leading-tight text-encre md:text-3xl lg:text-4xl">
+            <h1 className="font-serif text-2xl font-light leading-tight text-creme md:text-3xl lg:text-4xl">
               {painting.title}
             </h1>
-            <p className="mt-1 text-xs uppercase tracking-[0.25em] text-encre/55 lg:mt-3">{painting.year}</p>
-            <p className="mt-1 text-sm text-encre/70 lg:mt-4">
+            <p className="mt-1 text-xs uppercase tracking-[0.25em] text-creme/55 lg:mt-3">{painting.year}</p>
+            <p className="mt-1 text-sm text-creme/75 lg:mt-4">
               {[painting.technique, painting.format].filter(Boolean).join(" · ")}
             </p>
-            <p className="mt-2 text-sm text-encre/60 lg:mt-8">
+            <p className="mt-2 text-sm text-creme/60 lg:mt-8">
               <span className="hidden sm:inline">{labels.interested} </span>
               <Link
                 href={`/contact?tableau=${encodeURIComponent(`${painting.title} (${painting.year})`)}`}
-                className="text-ocre underline-offset-4 hover:underline"
+                className="text-ocre-clair underline-offset-4 hover:underline"
               >
                 {labels.contact}
               </Link>
             </p>
-            <p className="mt-2 hidden text-xs text-encre/45 lg:mt-6 lg:block pointer-coarse:lg:hidden">{labels.hintMouse}</p>
-            <p className="mt-1 hidden text-xs text-encre/45 pointer-coarse:block">{labels.hintTouch}</p>
+            <p className="mt-2 hidden text-xs text-creme/40 lg:mt-6 lg:block pointer-coarse:lg:hidden">{labels.hintMouse}</p>
+            <p className="mt-1 hidden text-xs text-creme/40 pointer-coarse:block">{labels.hintTouch}</p>
           </figcaption>
           <NavArrow href={nextHref} label={labels.next} direction="next" mobile />
         </div>
@@ -232,7 +232,7 @@ function NavArrow({
   mobile?: boolean;
 }) {
   const visibility = mobile ? "flex md:hidden" : "hidden md:flex";
-  const base = `${visibility} h-12 w-12 shrink-0 items-center justify-center rounded-full border border-encre/15 text-encre`;
+  const base = `${visibility} h-12 w-12 shrink-0 items-center justify-center rounded-full border border-creme/20 text-creme`;
   const icon = (
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.25} aria-hidden>
       <path d={direction === "previous" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />

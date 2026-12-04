@@ -34,6 +34,8 @@ export type Painting = {
   format: string | null;
   /** Couleur dominante du tableau (ex. « #3b6fb0 »), calculée à partir de l'image */
   color: string;
+  /** Couleur d'accent contrastée (ex. le rose des flamants sur un tableau bleu) */
+  accent: string;
 };
 
 const toHex = (c: { r: number; g: number; b: number }) =>
@@ -65,9 +67,30 @@ async function dominantColor(file: string) {
     bucket.g += g * w;
     bucket.b += b * w;
   }
-  const best = buckets.reduce((a, b) => (b.w > a.w ? b : a));
-  if (best.w === 0) return toHex({ r: all.r / all.n, g: all.g / all.n, b: all.b / all.n });
-  return toHex({ r: best.r / best.w, g: best.g / best.w, b: best.b / best.w });
+  const order = buckets.map((b, i) => ({ ...b, i })).sort((a, b) => b.w - a.w);
+  const best = order[0];
+  const average = (b: (typeof order)[number]) => toHex({ r: b.r / b.w, g: b.g / b.w, b: b.b / b.w });
+  if (best.w === 0) {
+    const grey = toHex({ r: all.r / all.n, g: all.g / all.n, b: all.b / all.n });
+    return { color: grey, accent: grey };
+  }
+  // Accent : une teinte éloignée d'au moins 90° de la couleur principale (ex. le rose des
+  // flamants sur un tableau bleu). Même rare, une teinte très vive l'emporte sur une
+  // teinte plus présente mais terne (un brun, par exemple).
+  const distance = (i: number) => Math.min(Math.abs(i - best.i), 12 - Math.abs(i - best.i));
+  // Éclat d'une famille : l'écart entre la plus forte et la plus faible composante de sa couleur
+  const vividness = (b: { w: number; r: number; g: number; b: number }) => {
+    const c = [b.r / b.w, b.g / b.w, b.b / b.w];
+    return Math.max(...c) - Math.min(...c);
+  };
+  // Les teintes lumineuses d'abord (un accent sombre ne ferait que ternir le fond)
+  const brightness = (b: { w: number; r: number; g: number; b: number }) => Math.max(b.r, b.g, b.b) / b.w;
+  const candidates = order.filter((b) => distance(b.i) >= 3 && b.w > best.w * 0.008);
+  const luminous = candidates.filter((b) => brightness(b) >= 150);
+  const accent = (luminous.length ? luminous : candidates).sort(
+    (a, b) => b.w * vividness(b) ** 3 - a.w * vividness(a) ** 3,
+  )[0];
+  return { color: average(best), accent: accent ? average(accent) : average(best) };
 }
 
 /**
@@ -122,7 +145,7 @@ async function readPainting(file: string) {
     blurDataURL: `data:image/webp;base64,${blur.toString("base64")}`,
     technique: extra.technique?.trim() || tableauxData.technique,
     format: extra.format?.trim() || null,
-    color: await dominantColor(path.join(FOLDER, file)),
+    ...(await dominantColor(path.join(FOLDER, file))),
   };
 }
 

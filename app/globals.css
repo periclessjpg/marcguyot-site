@@ -9,6 +9,7 @@
   --color-sable: #f0e7d8;   /* fond secondaire, sable clair */
   --color-encre: #2a2420;   /* texte, brun très foncé */
   --color-ocre: #a65a2e;    /* accent, terre de Sienne */
+  --color-ocre-clair: #e0a36f; /* accent sur fond sombre (page d'un tableau) */
   --color-etang: #4f6f73;   /* accent secondaire, bleu-vert des étangs */
 
   --font-serif: var(--font-cormorant), "Times New Roman", serif;

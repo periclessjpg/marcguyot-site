@@ -8,7 +8,8 @@ export function Footer() {
   const t = getDictionary();
 
   return (
-    <footer className="mt-24 border-t border-encre/10 bg-sable/60">
+    // Fond opaque (sable à 60 % sur crème) : reste identique au-dessus du fond sombre des pages tableau
+    <footer className="mt-24 border-t border-encre/10 bg-[color-mix(in_srgb,var(--color-sable)_60%,var(--color-creme))]">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3 md:px-10">
         <div>
           <p className="font-serif text-2xl text-encre">{site.name}</p>
