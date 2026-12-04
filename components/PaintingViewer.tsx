@@ -3,9 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Painting } from "@/lib/paintings";
+import { PaintingAmbience } from "./PaintingAmbience";
+import { PaintingZoom } from "./PaintingZoom";
 
 type Props = {
   painting: Painting;
@@ -14,8 +16,24 @@ type Props = {
   backHref: string;
   position: number;
   total: number;
-  labels: { back: string; previous: string; next: string; interested: string; contact: string };
+  labels: {
+    back: string;
+    previous: string;
+    next: string;
+    interested: string;
+    contact: string;
+    hintMouse: string;
+    hintTouch: string;
+    zoomHint: string;
+    close: string;
+  };
 };
+
+/** Loupe : diamètre (px) et grossissement */
+const LENS = 220;
+const ZOOM = 2.6;
+
+type Lens = { x: number; y: number; bgX: number; bgY: number; bgW: number; bgH: number };
 
 /**
  * Affichage d'un tableau en grand, avec navigation :
@@ -25,20 +43,60 @@ type Props = {
 export function PaintingViewer({ painting, previousHref, nextHref, backHref, position, total, labels }: Props) {
   const router = useRouter();
   const reduce = useReducedMotion();
+  const stage = useRef<HTMLDivElement>(null);
+  const pressed = useRef<{ x: number; y: number } | null>(null);
+  const [lens, setLens] = useState<Lens | null>(null);
+  const [zoomFocus, setZoomFocus] = useState<{ x: number; y: number } | null>(null);
+  const closeZoom = useCallback(() => setZoomFocus(null), []);
+  const alt = `${painting.title}, ${painting.year}`;
+
+  // Version haute définition, utilisée par la loupe
+  const hiRes = `/_next/image?url=${encodeURIComponent(painting.src)}&w=3840&q=85`;
+
+  /** Loupe (souris uniquement) : suit le pointeur et montre la matière grossie. */
+  function moveLens(e: PointerEvent<HTMLImageElement>) {
+    if (e.pointerType !== "mouse" || pressed.current || !stage.current) return setLens(null);
+    const img = e.currentTarget.getBoundingClientRect();
+    const box = stage.current.getBoundingClientRect();
+    const px = e.clientX - img.left;
+    const py = e.clientY - img.top;
+    setLens({
+      x: e.clientX - box.left - LENS / 2,
+      y: e.clientY - box.top - LENS / 2,
+      bgW: img.width * ZOOM,
+      bgH: img.height * ZOOM,
+      bgX: -(px * ZOOM - LENS / 2),
+      bgY: -(py * ZOOM - LENS / 2),
+    });
+  }
+
+  /** Un clic ou un toucher (sans glisser) ouvre l'agrandissement plein écran, centré sur ce point. */
+  function release(e: PointerEvent<HTMLImageElement>) {
+    const start = pressed.current;
+    pressed.current = null;
+    if (!start || Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6) return;
+    const img = e.currentTarget.getBoundingClientRect();
+    setLens(null);
+    setZoomFocus({ x: (e.clientX - img.left) / img.width, y: (e.clientY - img.top) / img.height });
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Agrandissement ouvert : c'est lui qui gère le clavier
+      if (zoomFocus) return;
       if (e.key === "ArrowLeft" && previousHref) router.push(previousHref);
       if (e.key === "ArrowRight" && nextHref) router.push(nextHref);
       if (e.key === "Escape") router.push(backHref);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [router, previousHref, nextHref, backHref]);
+  }, [router, previousHref, nextHref, backHref, zoomFocus]);
 
   return (
-    // Toute la page tient dans l'écran, sous la barre du haut (h-20 / md:h-24) : le tableau
-    // prend la place restante et s'adapte, les informations restent toujours visibles.
+    <>
+    <PaintingAmbience color={painting.color} />
+    {/* Toute la page tient dans l'écran, sous la barre du haut (h-20 / md:h-24) : le tableau
+        prend la place restante et s'adapte, les informations restent toujours visibles. */}
     <div className="mx-auto flex h-[calc(100dvh-5rem)] max-w-7xl flex-col px-4 pb-4 pt-3 md:h-[calc(100dvh-6rem)] md:px-10 md:pb-8 md:pt-5">
       {/* Barre du haut : retour + position */}
       <div className="flex shrink-0 items-center justify-between text-xs uppercase tracking-[0.2em] text-encre/60">
@@ -55,6 +113,7 @@ export function PaintingViewer({ painting, previousHref, nextHref, backHref, pos
           <NavArrow href={previousHref} label={labels.previous} direction="previous" />
 
           <motion.div
+            ref={stage}
             className="relative h-full min-w-0 flex-1 touch-pan-y"
             initial={reduce ? false : { opacity: 0, scale: 0.985 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -70,7 +129,7 @@ export function PaintingViewer({ painting, previousHref, nextHref, backHref, pos
           >
             <Image
               src={painting.src}
-              alt={`${painting.title}, ${painting.year}`}
+              alt={alt}
               width={painting.width}
               height={painting.height}
               sizes="(max-width: 768px) 100vw, 80vw"
@@ -79,9 +138,35 @@ export function PaintingViewer({ painting, previousHref, nextHref, backHref, pos
               placeholder="blur"
               blurDataURL={painting.blurDataURL}
               draggable={false}
+              onPointerDown={(e) => {
+                pressed.current = { x: e.clientX, y: e.clientY };
+                setLens(null);
+              }}
+              onPointerUp={release}
+              onPointerMove={moveLens}
+              onPointerLeave={() => setLens(null)}
               // Centré dans l'espace disponible, sans jamais le dépasser, proportions conservées
-              className="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full select-none object-contain shadow-[0_2px_4px_rgba(42,36,32,0.08),0_24px_48px_-24px_rgba(42,36,32,0.35)]"
+              className="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full cursor-zoom-in select-none object-contain shadow-[0_2px_4px_rgba(42,36,32,0.08),0_24px_48px_-24px_rgba(42,36,32,0.35)] pointer-fine:cursor-none"
             />
+
+            {/* Loupe sur la matière */}
+            {lens && (
+              <div
+                aria-hidden
+                className="pointer-events-none absolute z-10 rounded-full border-2 border-creme/90 shadow-[0_10px_30px_-6px_rgb(42_36_32/0.55)]"
+                style={{
+                  width: LENS,
+                  height: LENS,
+                  left: lens.x,
+                  top: lens.y,
+                  backgroundColor: painting.color,
+                  backgroundImage: `url("${hiRes}")`,
+                  backgroundRepeat: "no-repeat",
+                  backgroundSize: `${lens.bgW}px ${lens.bgH}px`,
+                  backgroundPosition: `${lens.bgX}px ${lens.bgY}px`,
+                }}
+              />
+            )}
           </motion.div>
 
           {/* Ordinateur : flèche suivante à droite du tableau, avant le panneau d'informations */}
@@ -109,11 +194,29 @@ export function PaintingViewer({ painting, previousHref, nextHref, backHref, pos
                 {labels.contact}
               </Link>
             </p>
+            <p className="mt-2 hidden text-xs text-encre/45 lg:mt-6 lg:block pointer-coarse:lg:hidden">{labels.hintMouse}</p>
+            <p className="mt-1 hidden text-xs text-encre/45 pointer-coarse:block">{labels.hintTouch}</p>
           </figcaption>
           <NavArrow href={nextHref} label={labels.next} direction="next" mobile />
         </div>
       </figure>
     </div>
+
+    <AnimatePresence>
+      {zoomFocus && (
+        <PaintingZoom
+          key="zoom"
+          src={painting.src}
+          alt={alt}
+          width={painting.width}
+          height={painting.height}
+          focus={zoomFocus}
+          onClose={closeZoom}
+          labels={{ close: labels.close, hint: labels.zoomHint }}
+        />
+      )}
+    </AnimatePresence>
+    </>
   );
 }
 

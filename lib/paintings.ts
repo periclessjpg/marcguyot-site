@@ -32,7 +32,43 @@ export type Painting = {
   technique: string;
   /** Format, ex. « 73 × 60 cm », ou null s'il n'est pas renseigné (content/tableaux.json) */
   format: string | null;
+  /** Couleur dominante du tableau (ex. « #3b6fb0 »), calculée à partir de l'image */
+  color: string;
 };
+
+const toHex = (c: { r: number; g: number; b: number }) =>
+  `#${[c.r, c.g, c.b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+
+/**
+ * Couleur dominante d'un tableau : on range les pixels par teinte (12 familles :
+ * rouges, ocres, jaunes, verts, bleus…), chaque pixel comptant d'autant plus
+ * qu'il est vif. La famille la plus forte donne la couleur (moyenne de ses pixels).
+ * Ainsi un tableau bleu et ocre donne un vrai bleu ou un vrai ocre, pas un gris.
+ */
+async function dominantColor(file: string) {
+  const { data } = await sharp(file).resize(48, 48, { fit: "inside" }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const buckets = Array.from({ length: 12 }, () => ({ w: 0, r: 0, g: 0, b: 0 }));
+  let all = { r: 0, g: 0, b: 0, n: 0 };
+  for (let i = 0; i < data.length; i += 3) {
+    const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+    all = { r: all.r + r, g: all.g + g, b: all.b + b, n: all.n + 1 };
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const chroma = max - min;
+    if (chroma < 25 || max < 40) continue; // gris, noirs et blancs ignorés
+    let hue = max === r ? ((g - b) / chroma) % 6 : max === g ? (b - r) / chroma + 2 : (r - g) / chroma + 4;
+    if (hue < 0) hue += 6;
+    const bucket = buckets[Math.floor(hue * 2) % 12];
+    const w = chroma * chroma; // les couleurs vives pèsent beaucoup plus
+    bucket.w += w;
+    bucket.r += r * w;
+    bucket.g += g * w;
+    bucket.b += b * w;
+  }
+  const best = buckets.reduce((a, b) => (b.w > a.w ? b : a));
+  if (best.w === 0) return toHex({ r: all.r / all.n, g: all.g / all.n, b: all.b / all.n });
+  return toHex({ r: best.r / best.w, g: best.g / best.w, b: best.b / best.w });
+}
 
 /**
  * Informations complémentaires de chaque tableau, rangées par nom de fichier.
@@ -86,6 +122,7 @@ async function readPainting(file: string) {
     blurDataURL: `data:image/webp;base64,${blur.toString("base64")}`,
     technique: extra.technique?.trim() || tableauxData.technique,
     format: extra.format?.trim() || null,
+    color: await dominantColor(path.join(FOLDER, file)),
   };
 }
 

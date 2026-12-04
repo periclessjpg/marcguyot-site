@@ -39,6 +39,10 @@ export const fr = {
     back: "Galerie",
     previous: "Tableau précédent",
     next: "Tableau suivant",
+    hintMouse: "Survolez le tableau pour voir la matière, cliquez pour l'agrandir.",
+    hintTouch: "Touchez le tableau pour l'agrandir.",
+    zoomHint: "Faites glisser pour explorer le tableau",
+    close: "Fermer",
     paintingDescription: (title: string, year: number, details: string) =>
       `« ${title} », tableau de Marc Guyot peint en ${year}${details ? ` (${details.toLowerCase()})` : ""}. Peinture de Camargue, entre impressionnisme et abstraction.`,
   },

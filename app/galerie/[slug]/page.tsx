@@ -65,6 +65,10 @@ export default async function PaintingPage({ params }: PageProps<"/galerie/[slug
         next: t.gallery.next,
         interested: t.contact.aboutPainting,
         contact: t.contact.aboutPaintingLink,
+        hintMouse: t.gallery.hintMouse,
+        hintTouch: t.gallery.hintTouch,
+        zoomHint: t.gallery.zoomHint,
+        close: t.gallery.close,
       }}
     />
   );
