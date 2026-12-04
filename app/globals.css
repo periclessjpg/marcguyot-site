@@ -1,26 +1,37 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Palette du site, inspirée de la Camargue.
+ * Ces couleurs s'utilisent dans les classes Tailwind : bg-creme, text-encre, text-ocre…
+ */
+@theme {
+  --color-creme: #faf6ef;   /* fond principal, crème lumineux */
+  --color-sable: #f0e7d8;   /* fond secondaire, sable clair */
+  --color-encre: #2a2420;   /* texte, brun très foncé */
+  --color-ocre: #a65a2e;    /* accent, terre de Sienne */
+  --color-etang: #4f6f73;   /* accent secondaire, bleu-vert des étangs */
+
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  /* Compense l'en-tête fixe quand on arrive sur une ancre (#…) */
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-creme);
+  color: var(--color-encre);
+}
+
+::selection {
+  background: var(--color-ocre);
+  color: var(--color-creme);
+}
+
+/* Contour bien visible pour la navigation au clavier (accessibilité) */
+:focus-visible {
+  outline: 2px solid var(--color-ocre);
+  outline-offset: 3px;
 }
