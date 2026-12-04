@@ -59,7 +59,13 @@ export default async function PaintingPage({ params }: PageProps<"/galerie/[slug
       backHref={`/galerie#${painting.slug}`}
       position={position}
       total={total}
-      labels={{ back: t.gallery.back, previous: t.gallery.previous, next: t.gallery.next }}
+      labels={{
+        back: t.gallery.back,
+        previous: t.gallery.previous,
+        next: t.gallery.next,
+        interested: t.contact.aboutPainting,
+        contact: t.contact.aboutPaintingLink,
+      }}
     />
   );
 }

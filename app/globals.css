@@ -30,6 +30,39 @@ body {
   color: var(--color-creme);
 }
 
+/*
+ * Travelling lent des tableaux de l'accueil : l'image glisse et zoome doucement.
+ * --travel-x change de sens d'une image à l'autre.
+ */
+@keyframes hero-travel {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(var(--travel-x, 2%), -1.5%, 0);
+  }
+}
+
+/* Fine ligne de l'indicateur « Découvrir » qui descend en boucle */
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
 /* Contour bien visible pour la navigation au clavier (accessibilité) */
 :focus-visible {
   outline: 2px solid var(--color-ocre);

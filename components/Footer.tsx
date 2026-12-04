@@ -1,14 +1,11 @@
 import Link from "next/link";
 import { navigation, site } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n";
+import { SocialLinks } from "./SocialLinks";
 
 /** Pied de page affiché en bas de toutes les pages. */
 export function Footer() {
   const t = getDictionary();
-  const socials = [
-    { label: "Facebook", href: site.social.facebook },
-    { label: "Instagram", href: site.social.instagram },
-  ].filter((s) => s.href);
 
   return (
     <footer className="mt-24 border-t border-encre/10 bg-sable/60">
@@ -35,22 +32,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        {socials.length > 0 && (
-          <ul className="space-y-2 text-sm md:text-right">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-encre/70 transition-colors hover:text-ocre"
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+        <SocialLinks className="flex-col md:items-end" />
       </div>
       <p className="border-t border-encre/5 px-6 py-5 text-center text-xs text-encre/50">
         © <CurrentYear /> {site.name}. {t.footer.rights}

@@ -10,6 +10,8 @@ type NavItem = { href: string; label: string };
 type Props = {
   items: NavItem[];
   labels: { openMenu: string; closeMenu: string };
+  /** true : posé sur l'image de l'accueil, textes en clair. */
+  light?: boolean;
 };
 
 function isActive(pathname: string, href: string) {
@@ -21,15 +23,17 @@ function isActive(pathname: string, href: string) {
  * Menu principal : liens en ligne sur ordinateur,
  * bouton « menu » qui ouvre un panneau plein écran sur téléphone.
  */
-export function Navigation({ items, labels }: Props) {
+export function Navigation({ items, labels, light = false }: Props) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  // On retient la page où le menu a été ouvert : il se ferme tout seul si l'on change de page.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
 
   // Sur téléphone : bloque le défilement de la page et permet
   // de fermer le menu avec la touche Échap quand il est ouvert.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenOn(null);
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     return () => {
@@ -37,6 +41,11 @@ export function Navigation({ items, labels }: Props) {
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
+
+  const idle = light ? "text-creme/85 hover:text-creme" : "text-encre/80 hover:text-ocre";
+  const current = light ? "text-creme" : "text-ocre";
+  const underline = light ? "bg-creme" : "bg-ocre";
+  const burger = light && !open ? "bg-creme" : "bg-encre";
 
   return (
     <>
@@ -50,15 +59,15 @@ export function Navigation({ items, labels }: Props) {
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative py-2 text-sm uppercase tracking-[0.18em] transition-colors hover:text-ocre ${
-                    active ? "text-ocre" : "text-encre/80"
+                  className={`relative py-2 text-sm uppercase tracking-[0.18em] transition-colors duration-500 ${
+                    active ? current : idle
                   }`}
                 >
                   {item.label}
                   {active && (
                     <motion.span
                       layoutId="nav-underline"
-                      className="absolute inset-x-0 -bottom-0.5 h-px bg-ocre"
+                      className={`absolute inset-x-0 -bottom-0.5 h-px transition-colors duration-500 ${underline}`}
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -72,7 +81,7 @@ export function Navigation({ items, labels }: Props) {
       {/* Téléphone : bouton menu */}
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpenOn(open ? null : pathname)}
         aria-expanded={open}
         aria-controls="menu-mobile"
         aria-label={open ? labels.closeMenu : labels.openMenu}
@@ -80,12 +89,12 @@ export function Navigation({ items, labels }: Props) {
       >
         <span className="relative block h-3 w-6">
           <motion.span
-            className="absolute left-0 top-0 block h-px w-6 bg-encre"
+            className={`absolute left-0 top-0 block h-px w-6 transition-colors ${burger}`}
             animate={open ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
             transition={{ duration: 0.25 }}
           />
           <motion.span
-            className="absolute bottom-0 left-0 block h-px w-6 bg-encre"
+            className={`absolute bottom-0 left-0 block h-px w-6 transition-colors ${burger}`}
             animate={open ? { rotate: -45, y: -5 } : { rotate: 0, y: 0 }}
             transition={{ duration: 0.25 }}
           />
@@ -116,7 +125,7 @@ export function Navigation({ items, labels }: Props) {
                   >
                     <Link
                       href={item.href}
-                      onClick={() => setOpen(false)}
+                      onClick={() => setOpenOn(null)}
                       aria-current={active ? "page" : undefined}
                       className={`font-serif text-4xl ${active ? "text-ocre" : "text-encre"}`}
                     >

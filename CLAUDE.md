@@ -46,6 +46,18 @@
 7. Guider la liaison du dépôt à Vercel (nouveau projet, séparé du portfolio).
 8. Après validation complète : guider pas à pas dans l'interface IONOS pour faire pointer marcguyot.net vers Vercel, sans toucher aux e-mails.
 
+## Tableaux du grand écran d'accueil
+
+- Choix enregistré dans `content/accueil.json` (noms de fichiers, dans l'ordre ; liste vide = 5 paysages les plus récents, voir `lib/hero.ts`).
+- Éditeur visuel (clic, glisser-déposer, réordonner) sur `/admin/accueil`, avec l'API `app/api/accueil/route.ts`.
+- **Uniquement en développement** (`npm run dev`) : en production, la page et l'API répondent 404. Ne jamais retirer cette protection.
+
+## Formulaire de contact (Web3Forms)
+
+- Envoi depuis le navigateur vers `https://api.web3forms.com/submit` (offre gratuite : 250 messages/mois, anti-spam par champ caché `botcheck`).
+- La clé est lue dans la variable d'environnement `NEXT_PUBLIC_WEB3FORMS_KEY` : dans `.env.local` en local (ignoré par Git) et dans les réglages du projet Vercel. Ne jamais l'écrire dans un fichier du dépôt.
+- Sans clé, le formulaire affiche un message invitant à passer par Facebook ou Instagram.
+
 ## Commandes utiles
 
 - `npm run dev` : lance le site en local sur http://localhost:3000 (arrêt avec `Ctrl + C`).

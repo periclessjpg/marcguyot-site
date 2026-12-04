@@ -14,7 +14,7 @@ type Props = {
   backHref: string;
   position: number;
   total: number;
-  labels: { back: string; previous: string; next: string };
+  labels: { back: string; previous: string; next: string; interested: string; contact: string };
 };
 
 /**
@@ -87,6 +87,15 @@ export function PaintingViewer({ painting, previousHref, nextHref, backHref, pos
         <figcaption className="mt-8 text-center">
           <h1 className="font-serif text-3xl font-light text-encre md:text-4xl">{painting.title}</h1>
           <p className="mt-2 text-xs uppercase tracking-[0.25em] text-encre/55">{painting.year}</p>
+          <p className="mt-6 text-sm text-encre/60">
+            {labels.interested}{" "}
+            <Link
+              href={`/contact?tableau=${encodeURIComponent(`${painting.title} (${painting.year})`)}`}
+              className="text-ocre underline-offset-4 hover:underline"
+            >
+              {labels.contact}
+            </Link>
+          </p>
         </figcaption>
       </figure>
 
