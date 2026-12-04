@@ -12,13 +12,29 @@ type Props = {
   labels: { openMenu: string; closeMenu: string };
 };
 
-/** true dès que la page a défilé de quelques pixels. */
 function subscribe(callback: () => void) {
   window.addEventListener("scroll", callback, { passive: true });
-  return () => window.removeEventListener("scroll", callback);
+  window.addEventListener("resize", callback);
+  return () => {
+    window.removeEventListener("scroll", callback);
+    window.removeEventListener("resize", callback);
+  };
 }
-function useScrolled() {
-  return useSyncExternalStore(subscribe, () => window.scrollY > 24, () => false);
+/** Hauteur de la barre du haut (h-20 / md:h-24), en pixels. */
+const HEADER_HEIGHT = 96;
+
+/**
+ * true quand la barre doit prendre son fond crème :
+ * - accueil : seulement une fois le grand tableau dépassé (sinon une bande claire
+ *   viendrait barrer l'image dès le premier coup de molette) ;
+ * - autres pages : dès quelques pixels de défilement.
+ */
+function useScrolled(isHome: boolean) {
+  return useSyncExternalStore(
+    subscribe,
+    () => window.scrollY > (isHome ? window.innerHeight - HEADER_HEIGHT : 24),
+    () => false,
+  );
 }
 
 /**
@@ -29,7 +45,7 @@ function useScrolled() {
  */
 export function SiteHeader({ name, tagline, items, labels }: Props) {
   const isHome = usePathname() === "/";
-  const scrolled = useScrolled();
+  const scrolled = useScrolled(isHome);
   const overImage = isHome && !scrolled;
 
   return (

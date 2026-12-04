@@ -11,7 +11,6 @@ export type HeroSlide = { src: string; alt: string; blurDataURL: string; href: s
 type Props = {
   slides: HeroSlide[];
   name: string;
-  tagline: string;
   intro: string;
   cta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
@@ -28,7 +27,7 @@ const FADE = 1.8;
  * et un fondu enchaîné, sous un voile chaud qui rend le texte lisible.
  * L'image descend un peu plus lentement que la page quand on fait défiler (parallaxe).
  */
-export function Hero({ slides, name, tagline, intro, cta, secondaryCta, scrollLabel, scrollTarget }: Props) {
+export function Hero({ slides, name, intro, cta, secondaryCta, scrollLabel, scrollTarget }: Props) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   // Nombre de changements depuis l'arrivée sur la page (le tableau affiché en découle).
@@ -113,12 +112,10 @@ export function Hero({ slides, name, tagline, intro, cta, secondaryCta, scrollLa
         style={{ opacity: textOpacity }}
         className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-14 md:px-10 md:pb-20"
       >
-        <WordReveal as="p" delay={0.4} className="text-xs uppercase tracking-[0.35em] text-creme/80">
-          {tagline}
-        </WordReveal>
         {/* Signature du peintre à la place du nom : elle se dévoile de gauche à droite,
-            comme tracée à la main. Le nom reste lisible par Google et les lecteurs d'écran. */}
-        <h1 className="mt-3">
+            comme tracée à la main. Le nom reste lisible par Google et les lecteurs d'écran.
+            Légèrement descendue (top-…) : le bas de l'image de la signature est vide. */}
+        <h1 className="relative top-4 md:top-8">
           <span className="sr-only">{name}</span>
           <motion.span
             className="block w-fit"
@@ -127,7 +124,7 @@ export function Hero({ slides, name, tagline, intro, cta, secondaryCta, scrollLa
             transition={{ delay: 0.8, duration: 2.2, ease: [0.65, 0, 0.35, 1] }}
           >
             <Image
-              src="/signature.webp"
+              src="/signature-opaque.webp"
               alt=""
               width={600}
               height={327}

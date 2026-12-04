@@ -24,6 +24,24 @@ Chaque image doit être nommée ainsi : **année, espace, tiret, espace, titre**
 3. En bas de la page, cliquez sur le bouton vert **Commit changes**.
 4. Le site se met à jour tout seul en 1 à 2 minutes.
 
+## Indiquer le format (dimensions) d'un tableau
+
+La technique et les formats sont écrits dans le fichier **`content/tableaux.json`** (à la racine du dépôt, dossier `content`).
+
+1. Ouvrez ce fichier sur GitHub, puis cliquez sur le crayon ✏️ (« Edit this file »).
+2. Ajoutez une ligne pour le nouveau tableau, avec **exactement** le même nom que l'image, sur ce modèle :
+
+   ```json
+   "2026 - Chevaux en Camargue.jpg": { "format": "73 × 60 cm" },
+   ```
+
+   Attention aux guillemets et à la virgule en fin de ligne (sauf pour la dernière ligne de la liste).
+3. Cliquez sur **Commit changes**.
+
+- « Acrylique sur toile » s'affiche pour tous les tableaux. Pour une autre technique sur un tableau précis :
+  `"2026 - Titre.jpg": { "format": "73 × 60 cm", "technique": "Huile sur toile" },`
+- Sans ligne pour un tableau, seule la technique s'affiche (pas de format).
+
 ## Modifier ou retirer un tableau
 
 - **Renommer** : retirez l'image (voir ci-dessous), puis ajoutez-la de nouveau avec le bon nom.

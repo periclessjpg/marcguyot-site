@@ -38,7 +38,6 @@ export default async function HomePage() {
           caption: `${p.title}, ${p.year}`,
         }))}
         name={site.name}
-        tagline={t.site.tagline}
         intro={t.home.intro}
         cta={{ label: t.home.cta, href: "/galerie" }}
         secondaryCta={{ label: t.home.secondaryCta, href: "/artiste" }}
@@ -62,13 +61,6 @@ export default async function HomePage() {
           <p className="font-serif text-3xl font-light leading-snug text-encre md:text-4xl">
             {t.home.artistTeaser}
           </p>
-          <Image
-            src="/signature.webp"
-            alt="Signature de Marc Guyot"
-            width={600}
-            height={327}
-            className="mx-auto mt-10 h-auto w-40 opacity-85"
-          />
           <Link
             href="/artiste"
             className="mt-8 inline-block text-sm uppercase tracking-[0.2em] text-ocre underline-offset-8 hover:underline"
@@ -106,7 +98,10 @@ export default async function HomePage() {
                       />
                     </div>
                     <p className="mt-4 font-serif text-lg text-encre transition-colors group-hover:text-ocre">{p.title}</p>
-                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-encre/50">{p.year}</p>
+                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-encre/50">
+                      {p.year}
+                      {p.format && <span className="normal-case tracking-normal"> · {p.format}</span>}
+                    </p>
                   </Link>
                 </Reveal>
               </li>

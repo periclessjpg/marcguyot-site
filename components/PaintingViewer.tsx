@@ -37,9 +37,11 @@ export function PaintingViewer({ painting, previousHref, nextHref, backHref, pos
   }, [router, previousHref, nextHref, backHref]);
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col px-4 pb-8 pt-6 md:px-10 md:pt-10">
+    // Toute la page tient dans l'écran, sous la barre du haut (h-20 / md:h-24) : le tableau
+    // prend la place restante et s'adapte, les informations restent toujours visibles.
+    <div className="mx-auto flex h-[calc(100dvh-5rem)] max-w-7xl flex-col px-4 pb-4 pt-3 md:h-[calc(100dvh-6rem)] md:px-10 md:pb-8 md:pt-5">
       {/* Barre du haut : retour + position */}
-      <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-encre/60">
+      <div className="flex shrink-0 items-center justify-between text-xs uppercase tracking-[0.2em] text-encre/60">
         <Link href={backHref} className="py-2 transition-colors hover:text-ocre">
           ← {labels.back}
         </Link>
@@ -48,12 +50,12 @@ export function PaintingViewer({ painting, previousHref, nextHref, backHref, pos
         </span>
       </div>
 
-      <figure className="relative mt-6 flex flex-col items-center md:mt-8">
-        <div className="flex w-full items-center justify-center gap-4 md:gap-8">
+      <figure className="mt-3 flex min-h-0 flex-1 flex-col gap-4 md:mt-5 lg:flex-row lg:gap-12">
+        <div className="flex min-h-0 flex-1 items-center gap-4 md:gap-6">
           <NavArrow href={previousHref} label={labels.previous} direction="previous" />
 
           <motion.div
-            className="flex min-w-0 flex-1 touch-pan-y justify-center"
+            className="relative h-full min-w-0 flex-1 touch-pan-y"
             initial={reduce ? false : { opacity: 0, scale: 0.985 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -77,33 +79,40 @@ export function PaintingViewer({ painting, previousHref, nextHref, backHref, pos
               placeholder="blur"
               blurDataURL={painting.blurDataURL}
               draggable={false}
-              className="h-auto max-h-[calc(100dvh-16rem)] w-auto max-w-full select-none object-contain shadow-[0_2px_4px_rgba(42,36,32,0.08),0_24px_48px_-24px_rgba(42,36,32,0.35)] md:max-h-[calc(100dvh-14rem)]"
+              // Centré dans l'espace disponible, sans jamais le dépasser, proportions conservées
+              className="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full select-none object-contain shadow-[0_2px_4px_rgba(42,36,32,0.08),0_24px_48px_-24px_rgba(42,36,32,0.35)]"
             />
           </motion.div>
 
+          {/* Ordinateur : flèche suivante à droite du tableau, avant le panneau d'informations */}
           <NavArrow href={nextHref} label={labels.next} direction="next" />
         </div>
 
-        <figcaption className="mt-8 text-center">
-          <h1 className="font-serif text-3xl font-light text-encre md:text-4xl">{painting.title}</h1>
-          <p className="mt-2 text-xs uppercase tracking-[0.25em] text-encre/55">{painting.year}</p>
-          <p className="mt-6 text-sm text-encre/60">
-            {labels.interested}{" "}
-            <Link
-              href={`/contact?tableau=${encodeURIComponent(`${painting.title} (${painting.year})`)}`}
-              className="text-ocre underline-offset-4 hover:underline"
-            >
-              {labels.contact}
-            </Link>
-          </p>
-        </figcaption>
+        {/* Informations : sous le tableau sur téléphone/tablette, à droite sur grand écran */}
+        <div className="flex shrink-0 items-center gap-3 lg:w-72 lg:self-center">
+          {/* Téléphone : flèches de part et d'autre des informations, à portée de pouce */}
+          <NavArrow href={previousHref} label={labels.previous} direction="previous" mobile />
+          <figcaption className="min-w-0 flex-1 text-center lg:text-left">
+            <h1 className="font-serif text-2xl font-light leading-tight text-encre md:text-3xl lg:text-4xl">
+              {painting.title}
+            </h1>
+            <p className="mt-1 text-xs uppercase tracking-[0.25em] text-encre/55 lg:mt-3">{painting.year}</p>
+            <p className="mt-1 text-sm text-encre/70 lg:mt-4">
+              {[painting.technique, painting.format].filter(Boolean).join(" · ")}
+            </p>
+            <p className="mt-2 text-sm text-encre/60 lg:mt-8">
+              <span className="hidden sm:inline">{labels.interested} </span>
+              <Link
+                href={`/contact?tableau=${encodeURIComponent(`${painting.title} (${painting.year})`)}`}
+                className="text-ocre underline-offset-4 hover:underline"
+              >
+                {labels.contact}
+              </Link>
+            </p>
+          </figcaption>
+          <NavArrow href={nextHref} label={labels.next} direction="next" mobile />
+        </div>
       </figure>
-
-      {/* Sur téléphone : flèches sous le tableau, plus faciles à atteindre avec le pouce */}
-      <div className="mt-8 flex justify-center gap-6 md:hidden">
-        <NavArrow href={previousHref} label={labels.previous} direction="previous" mobile />
-        <NavArrow href={nextHref} label={labels.next} direction="next" mobile />
-      </div>
     </div>
   );
 }
@@ -119,7 +128,7 @@ function NavArrow({
   direction: "previous" | "next";
   mobile?: boolean;
 }) {
-  const visibility = mobile ? "flex" : "hidden md:flex";
+  const visibility = mobile ? "flex md:hidden" : "hidden md:flex";
   const base = `${visibility} h-12 w-12 shrink-0 items-center justify-center rounded-full border border-encre/15 text-encre`;
   const icon = (
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.25} aria-hidden>

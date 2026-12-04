@@ -3,6 +3,7 @@ import { readdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { cacheLife } from "next/cache";
+import tableauxData from "@/content/tableaux.json";
 
 /**
  * Lecture automatique des tableaux.
@@ -27,7 +28,20 @@ export type Painting = {
   height: number;
   /** Minuscule version floue affichée pendant le chargement */
   blurDataURL: string;
+  /** Technique, ex. « Acrylique sur toile » (content/tableaux.json) */
+  technique: string;
+  /** Format, ex. « 73 × 60 cm », ou null s'il n'est pas renseigné (content/tableaux.json) */
+  format: string | null;
 };
+
+/**
+ * Informations complémentaires de chaque tableau, rangées par nom de fichier.
+ * La technique commune s'applique à tous, sauf si un tableau indique la sienne.
+ */
+type Details = { technique?: string; format?: string };
+const details = new Map(
+  Object.entries(tableauxData.tableaux as Record<string, Details>).map(([file, d]) => [file.normalize("NFC"), d]),
+);
 
 const FOLDER = path.join(process.cwd(), "public", "tableaux");
 const IMAGE_EXTENSION = /\.(jpe?g|png|webp|avif)$/i;
@@ -60,6 +74,7 @@ async function readPainting(file: string) {
   // Tient compte de l'orientation des photos prises au téléphone.
   const { width, height } = meta.autoOrient;
   const blur = await image.autoOrient().resize(16, 16, { fit: "inside" }).webp({ quality: 40 }).toBuffer();
+  const extra = details.get(file.normalize("NFC")) ?? {};
 
   return {
     title,
@@ -69,6 +84,8 @@ async function readPainting(file: string) {
     width,
     height,
     blurDataURL: `data:image/webp;base64,${blur.toString("base64")}`,
+    technique: extra.technique?.trim() || tableauxData.technique,
+    format: extra.format?.trim() || null,
   };
 }
 
@@ -113,6 +130,11 @@ export async function getPainting(slug: string) {
     position: index + 1,
     total: paintings.length,
   };
+}
+
+/** « Acrylique sur toile · 73 × 60 cm » (ou seulement la technique si le format manque). */
+export function describe(p: Pick<Painting, "technique" | "format">) {
+  return [p.technique, p.format].filter(Boolean).join(" · ");
 }
 
 /** Regroupe les tableaux par année : [[2026, [...]], [2025, [...]], …] */

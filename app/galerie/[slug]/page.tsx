@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PaintingViewer } from "@/components/PaintingViewer";
 import { getDictionary } from "@/lib/i18n";
-import { getPainting, getPaintings } from "@/lib/paintings";
+import { describe, getPainting, getPaintings } from "@/lib/paintings";
 
 const t = getDictionary();
 
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/galerie/[slug]">)
   const data = await getPainting(slug);
   if (!data) return {};
   const { title, year, src } = data.painting;
-  const description = t.gallery.paintingDescription(title, year);
+  const description = t.gallery.paintingDescription(title, year, describe(data.painting));
   // Image de partage (Facebook, WhatsApp…) : version optimisée de 1200 px de large
   const shareImage = `/_next/image?url=${encodeURIComponent(src)}&w=1200&q=75`;
 

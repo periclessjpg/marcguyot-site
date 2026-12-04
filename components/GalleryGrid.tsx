@@ -68,7 +68,10 @@ export function GalleryGrid({ paintings }: { paintings: Painting[] }) {
                         <p className="mt-4 font-serif text-lg leading-snug text-encre transition-colors group-hover:text-ocre">
                           {p.title}
                         </p>
-                        <p className="mt-1 text-xs uppercase tracking-[0.2em] text-encre/50">{p.year}</p>
+                        <p className="mt-1 text-xs uppercase tracking-[0.2em] text-encre/50">
+                          {p.year}
+                          {p.format && <span className="normal-case tracking-normal"> · {p.format}</span>}
+                        </p>
                       </Link>
                     </Reveal>
                   </li>
