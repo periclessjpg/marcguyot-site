@@ -36,6 +36,11 @@ export type Painting = {
   color: string;
   /** Couleur d'accent contrastée (ex. le rose des flamants sur un tableau bleu) */
   accent: string;
+  /**
+   * Fond d'ambiance : mini-version du tableau (quelques pixels), déjà saturée.
+   * Agrandie par le navigateur, elle donne un flou doux sans calcul coûteux.
+   */
+  ambienceDataURL: string;
 };
 
 const toHex = (c: { r: number; g: number; b: number }) =>
@@ -134,6 +139,14 @@ async function readPainting(file: string) {
   const { width, height } = meta.autoOrient;
   const blur = await image.autoOrient().resize(16, 16, { fit: "inside" }).webp({ quality: 40 }).toBuffer();
   const extra = details.get(file.normalize("NFC")) ?? {};
+  const ambience = await image
+    .clone()
+    .autoOrient()
+    .resize(20, 20, { fit: "inside" })
+    .modulate({ saturation: 2.1, brightness: 1.1 })
+    .blur(1.2)
+    .webp({ quality: 70 })
+    .toBuffer();
 
   return {
     title,
@@ -146,6 +159,7 @@ async function readPainting(file: string) {
     technique: extra.technique?.trim() || tableauxData.technique,
     format: extra.format?.trim() || null,
     ...(await dominantColor(path.join(FOLDER, file))),
+    ambienceDataURL: `data:image/webp;base64,${ambience.toString("base64")}`,
   };
 }
 

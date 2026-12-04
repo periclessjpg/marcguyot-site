@@ -11,6 +11,8 @@ import { PaintingZoom } from "./PaintingZoom";
 
 type Props = {
   painting: Painting;
+  /** Tableaux précédent et suivant : préchargés pour un passage instantané */
+  neighbours: Pick<Painting, "src" | "width" | "height">[];
   previousHref: string | null;
   nextHref: string | null;
   backHref: string;
@@ -33,68 +35,85 @@ type Props = {
 const LENS = 220;
 const ZOOM = 2.6;
 
-type Lens = { x: number; y: number; bgX: number; bgY: number; bgW: number; bgH: number };
 
 /**
  * Affichage d'un tableau en grand, avec navigation :
  * flèches à l'écran, flèches du clavier, glissement du doigt sur téléphone,
  * et touche Échap pour revenir à la galerie.
  */
-export function PaintingViewer({ painting, previousHref, nextHref, backHref, position, total, labels }: Props) {
+export function PaintingViewer({ painting, neighbours, previousHref, nextHref, backHref, position, total, labels }: Props) {
   const router = useRouter();
   const reduce = useReducedMotion();
   const stage = useRef<HTMLDivElement>(null);
   const pressed = useRef<{ x: number; y: number } | null>(null);
-  const [lens, setLens] = useState<Lens | null>(null);
-  const [zoomFocus, setZoomFocus] = useState<{ x: number; y: number } | null>(null);
-  const closeZoom = useCallback(() => setZoomFocus(null), []);
+  const lens = useRef<HTMLDivElement>(null);
+  const frame = useRef(0);
+  const [zoomed, setZoomed] = useState(false);
+  const closeZoom = useCallback(() => setZoomed(false), []);
   const alt = `${painting.title}, ${painting.year}`;
 
   // Version haute définition, utilisée par la loupe
   const hiRes = `/_next/image?url=${encodeURIComponent(painting.src)}&w=3840&q=85`;
 
-  /** Loupe (souris uniquement) : suit le pointeur et montre la matière grossie. */
+  function hideLens() {
+    cancelAnimationFrame(frame.current);
+    if (lens.current) lens.current.style.opacity = "0";
+  }
+
+  /**
+   * Loupe (souris uniquement) : suit le pointeur et montre la matière grossie.
+   * Elle est déplacée directement, au rythme de l'écran, sans redessiner la page.
+   */
   function moveLens(e: PointerEvent<HTMLImageElement>) {
-    if (e.pointerType !== "mouse" || pressed.current || !stage.current) return setLens(null);
-    const img = e.currentTarget.getBoundingClientRect();
+    if (e.pointerType !== "mouse" || pressed.current || !stage.current) return hideLens();
+    const imgBox = e.currentTarget.getBoundingClientRect();
     const box = stage.current.getBoundingClientRect();
-    const px = e.clientX - img.left;
-    const py = e.clientY - img.top;
-    setLens({
-      x: e.clientX - box.left - LENS / 2,
-      y: e.clientY - box.top - LENS / 2,
-      bgW: img.width * ZOOM,
-      bgH: img.height * ZOOM,
-      bgX: -(px * ZOOM - LENS / 2),
-      bgY: -(py * ZOOM - LENS / 2),
+    const { clientX, clientY } = e;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      const el = lens.current;
+      if (!el) return;
+      const px = clientX - imgBox.left;
+      const py = clientY - imgBox.top;
+      // La version haute définition n'est téléchargée qu'au premier survol
+      if (!el.style.backgroundImage) el.style.backgroundImage = `url("${hiRes}")`;
+      el.style.opacity = "1";
+      el.style.transform = `translate3d(${clientX - box.left - LENS / 2}px, ${clientY - box.top - LENS / 2}px, 0)`;
+      el.style.backgroundSize = `${imgBox.width * ZOOM}px ${imgBox.height * ZOOM}px`;
+      el.style.backgroundPosition = `${-(px * ZOOM - LENS / 2)}px ${-(py * ZOOM - LENS / 2)}px`;
     });
   }
 
-  /** Un clic ou un toucher (sans glisser) ouvre l'agrandissement plein écran, centré sur ce point. */
+  /** Un clic ou un toucher (sans glisser) affiche le tableau en grand, en entier. */
   function release(e: PointerEvent<HTMLImageElement>) {
     const start = pressed.current;
     pressed.current = null;
     if (!start || Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6) return;
-    const img = e.currentTarget.getBoundingClientRect();
-    setLens(null);
-    setZoomFocus({ x: (e.clientX - img.left) / img.width, y: (e.clientY - img.top) / img.height });
+    hideLens();
+    setZoomed(true);
   }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // Agrandissement ouvert : c'est lui qui gère le clavier
-      if (zoomFocus) return;
+      if (zoomed) return;
       if (e.key === "ArrowLeft" && previousHref) router.push(previousHref);
       if (e.key === "ArrowRight" && nextHref) router.push(nextHref);
       if (e.key === "Escape") router.push(backHref);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [router, previousHref, nextHref, backHref, zoomFocus]);
+  }, [router, previousHref, nextHref, backHref, zoomed]);
+
+  // Pages voisines préparées à l'avance (aussi pour les flèches du clavier et le glissement)
+  useEffect(() => {
+    if (previousHref) router.prefetch(previousHref);
+    if (nextHref) router.prefetch(nextHref);
+  }, [router, previousHref, nextHref]);
 
   return (
     <>
-    <PaintingAmbience src={painting.src} color={painting.color} accent={painting.accent} />
+    <PaintingAmbience image={painting.ambienceDataURL} color={painting.color} accent={painting.accent} />
     {/* Toute la page tient dans l'écran, sous la barre du haut (h-20 / md:h-24) : le tableau
         prend la place restante et s'adapte, les informations restent toujours visibles. */}
     <div className="mx-auto flex h-[calc(100dvh-5rem)] max-w-7xl flex-col px-4 pb-4 pt-3 md:h-[calc(100dvh-6rem)] md:px-10 md:pb-8 md:pt-5">
@@ -115,9 +134,9 @@ export function PaintingViewer({ painting, previousHref, nextHref, backHref, pos
           <motion.div
             ref={stage}
             className="relative h-full min-w-0 flex-1 touch-pan-y"
-            initial={reduce ? false : { opacity: 0, scale: 0.985 }}
+            initial={reduce ? false : { opacity: 0.35, scale: 0.99 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             drag="x"
             dragSnapToOrigin
             dragElastic={0.35}
@@ -140,33 +159,45 @@ export function PaintingViewer({ painting, previousHref, nextHref, backHref, pos
               draggable={false}
               onPointerDown={(e) => {
                 pressed.current = { x: e.clientX, y: e.clientY };
-                setLens(null);
+                hideLens();
               }}
               onPointerUp={release}
               onPointerMove={moveLens}
-              onPointerLeave={() => setLens(null)}
+              onPointerLeave={hideLens}
               // Centré dans l'espace disponible, sans jamais le dépasser, proportions conservées
               className="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full cursor-zoom-in select-none object-contain shadow-[0_30px_80px_-20px_rgb(0_0_0/0.7)] pointer-fine:cursor-none"
             />
 
-            {/* Loupe sur la matière */}
-            {lens && (
-              <div
+            {/* Loupe sur la matière (cachée tant que la souris n'est pas sur le tableau) */}
+            <div
+              ref={lens}
+              aria-hidden
+              className="pointer-events-none absolute left-0 top-0 z-10 rounded-full border-2 border-creme/90 opacity-0 shadow-[0_10px_30px_-6px_rgb(0_0_0/0.6)] transition-opacity duration-150 will-change-transform"
+              style={{
+                width: LENS,
+                height: LENS,
+                backgroundColor: painting.color,
+                backgroundRepeat: "no-repeat",
+              }}
+            />
+
+            {/* Tableaux voisins chargés discrètement à l'avance, à la même taille :
+                le passage au suivant ou au précédent est alors instantané */}
+            {neighbours.map((n) => (
+              <Image
+                key={n.src}
+                src={n.src}
+                alt=""
                 aria-hidden
-                className="pointer-events-none absolute z-10 rounded-full border-2 border-creme/90 shadow-[0_10px_30px_-6px_rgb(42_36_32/0.55)]"
-                style={{
-                  width: LENS,
-                  height: LENS,
-                  left: lens.x,
-                  top: lens.y,
-                  backgroundColor: painting.color,
-                  backgroundImage: `url("${hiRes}")`,
-                  backgroundRepeat: "no-repeat",
-                  backgroundSize: `${lens.bgW}px ${lens.bgH}px`,
-                  backgroundPosition: `${lens.bgX}px ${lens.bgY}px`,
-                }}
+                width={n.width}
+                height={n.height}
+                sizes="(max-width: 768px) 100vw, 80vw"
+                quality={85}
+                loading="eager"
+                fetchPriority="low"
+                className="pointer-events-none invisible absolute h-px w-px"
               />
-            )}
+            ))}
           </motion.div>
 
           {/* Ordinateur : flèche suivante à droite du tableau, avant le panneau d'informations */}
@@ -203,14 +234,14 @@ export function PaintingViewer({ painting, previousHref, nextHref, backHref, pos
     </div>
 
     <AnimatePresence>
-      {zoomFocus && (
+      {zoomed && (
         <PaintingZoom
           key="zoom"
           src={painting.src}
           alt={alt}
           width={painting.width}
           height={painting.height}
-          focus={zoomFocus}
+          blurDataURL={painting.blurDataURL}
           onClose={closeZoom}
           labels={{ close: labels.close, hint: labels.zoomHint }}
         />

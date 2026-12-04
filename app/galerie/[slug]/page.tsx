@@ -54,6 +54,7 @@ export default async function PaintingPage({ params }: PageProps<"/galerie/[slug
     <PaintingViewer
       key={painting.slug}
       painting={painting}
+      neighbours={[previous, next].filter((n) => n !== null && n !== undefined).map((n) => ({ src: n.src, width: n.width, height: n.height }))}
       previousHref={previous ? `/galerie/${previous.slug}` : null}
       nextHref={next ? `/galerie/${next.slug}` : null}
       backHref={`/galerie#${painting.slug}`}
