@@ -172,6 +172,7 @@ export function PaintingViewer({ painting, neighbours, previousHref, nextHref, b
             <div
               ref={lens}
               aria-hidden
+              data-protected
               className="pointer-events-none absolute left-0 top-0 z-10 rounded-full border-2 border-creme/90 opacity-0 shadow-[0_10px_30px_-6px_rgb(0_0_0/0.6)] transition-opacity duration-150 will-change-transform"
               style={{
                 width: LENS,

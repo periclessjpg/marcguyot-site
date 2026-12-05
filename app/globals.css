@@ -64,6 +64,18 @@ body {
   }
 }
 
+/*
+ * Protection des images (voir components/ImageProtection.tsx) :
+ * pas de sélection, pas de glisser, pas de menu « Enregistrer l'image » à l'appui long (iPhone).
+ */
+img,
+[data-protected] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
 /* Contour bien visible pour la navigation au clavier (accessibilité) */
 :focus-visible {
   outline: 2px solid var(--color-ocre);
